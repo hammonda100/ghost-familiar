@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twin</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- STATE 1: Setup -->
+  <div id="setup-view" class="view">
+    <div class="setup-card">
+      <h1>🧬 Twin</h1>
+      <p class="subtitle">Your local digital twin</p>
+
+      <div id="setup-step-1" class="setup-step">
+        <h2>Step 1: Connect your vault</h2>
+        <p>Point to your Obsidian vault (or any folder with .md files)</p>
+        <div class="input-row">
+          <input type="text" id="vault-path" placeholder="~/Documents/vault" />
+          <button id="vault-picker">Browse…</button>
+        </div>
+        <p class="hint" id="vault-status">Not connected</p>
+        <button class="primary" id="step1-next">Continue →</button>
+      </div>
+
+      <div id="setup-step-2" class="setup-step" style="display:none">
+        <h2>Step 2: Choose your LLM</h2>
+        <div class="radio-group">
+          <label><input type="radio" name="provider" value="ollama" checked /> Ollama (localhost:11434)</label>
+          <div id="ollama-status" class="status-indicator"></div>
+          <label><input type="radio" name="provider" value="openai" /> OpenAI API</label>
+          <label><input type="radio" name="provider" value="anthropic" /> Anthropic API</label>
+        </div>
+        <div id="api-key-group" style="display:none">
+          <label>API Key</label>
+          <input type="password" id="api-key" placeholder="sk-…" />
+          <label>Model</label>
+          <input type="text" id="model-name" placeholder="gpt-4o-mini" value="gpt-4o-mini" />
+        </div>
+        <button class="primary" id="step2-back">← Back</button>
+        <button class="primary" id="step2-next">Continue →</button>
+      </div>
+
+      <div id="setup-step-3" class="setup-step" style="display:none">
+        <h2>Step 3: Preferences</h2>
+        <label class="toggle">
+          <input type="checkbox" id="screen-observation" />
+          <span>Screen observation (sends periodic screenshots)</span>
+        </label>
+        <p class="hint">Off by default. Opt-in only. All processing stays local.</p>
+        <button class="primary" id="step3-back">← Back</button>
+        <button class="primary" id="step3-finish">Start Twin →</button>
+      </div>
+
+      <div id="progress-view" style="display:none">
+        <h2>Initializing…</h2>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <p id="progress-label">Starting…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATE 2: Presence -->
+  <div id="presence-view" class="view" style="display:none">
+    <div class="presence-layout">
+      <div class="presence-canvas-wrap">
+        <canvas id="presence-canvas" width="300" height="300"></canvas>
+      </div>
+      <div class="feed-panel">
+        <h3>Recent thoughts</h3>
+        <div id="ambient-feed"></div>
+      </div>
+    </div>
+    <div class="chat-trigger-row">
+      <input id="chat-input" type="text" placeholder="Talk to your twin…" />
+      <button id="chat-send">Speak</button>
+    </div>
+  </div>
+
+  <!-- STATE 3: Conversation -->
+  <div id="chat-view" class="view" style="display:none">
+    <div class="chat-layout">
+      <div class="context-panel">
+        <h4>Context</h4>
+        <div id="context-concepts"></div>
+        <div id="context-notes"></div>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-row">
+        <input id="chat-input-main" type="text" placeholder="Type a message…" />
+        <button id="chat-send-main">Send</button>
+      </div>
+    </div>
+    <button class="close-btn" id="chat-close">✕ Back to presence</button>
+  </div>
+
+</div>
+
+<script src="/static/setup.js"></script>
+<script src="/static/presence.js"></script>
+<script src="/static/chat.js"></script>
+</body>
+</html>
